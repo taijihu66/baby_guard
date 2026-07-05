@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "alert-modal": "/components/alert-modal/alert-modal"
+  },
+  "navigationBarTitleText": "报警记录",
+  "enablePullDownRefresh": true
+}

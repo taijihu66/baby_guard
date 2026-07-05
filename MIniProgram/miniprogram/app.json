@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/alerts/alerts",
+    "pages/alerts/detail",
+    "pages/video/video",
+    "pages/live/live",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#3A8DFF",
+    "navigationBarTitleText": "小童卫士",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F6F9FC",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8FA3B8",
+    "selectedColor": "#3A8DFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/alerts/alerts",
+        "text": "报警"
+      },
+      {
+        "pagePath": "pages/video/video",
+        "text": "视频"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,70 @@
+<view class="page">
+  <block wx:if="{{notFound}}">
+    <view class="empty-state card">
+      <view class="empty-icon">🔍</view>
+      <view class="empty-text">未找到该报警记录</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{alert}}">
+    <view class="capture-card card">
+      <view class="card-title">当时报警截图</view>
+
+      <block wx:if="{{alert.hasSnapshot}}">
+        <image
+          class="capture-media"
+          src="{{alert.snapshot_path}}"
+          mode="aspectFit"
+        />
+      </block>
+
+      <block wx:else>
+        <view class="capture-placeholder">
+          <view class="capture-placeholder-icon">📷</view>
+          <view class="capture-placeholder-text">暂无截图</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="info-card card">
+      <view class="info-header">
+        <text class="info-title">{{alert.typeLabel}}</text>
+        <view class="tag {{alert.riskTagClass}}">{{alert.riskLabel}}</view>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">发生时间</text>
+        <text class="info-value">{{alert.time}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">风险评分</text>
+        <text class="info-value">{{alert.riskScore}} 分</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">置信度</text>
+        <text class="info-value">{{alert.confidence}}%</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">处理状态</text>
+        <view class="tag {{alert.handleTagClass}}">{{alert.handleLabel}}</view>
+      </view>
+      <view class="info-row info-row--block">
+        <text class="info-label">详细描述</text>
+        <text class="info-desc">{{alert.message || '无'}}</text>
+      </view>
+    </view>
+
+    <view class="action-group">
+      <button class="btn btn-primary btn-block" bindtap="onViewLive">
+        查看实时画面
+      </button>
+      <button
+        wx:if="{{alert.handleStatus === 'pending'}}"
+        class="btn btn-ghost btn-block"
+        bindtap="onMarkHandled"
+      >
+        标记为已处理
+      </button>
+    </view>
+  </block>
+</view>

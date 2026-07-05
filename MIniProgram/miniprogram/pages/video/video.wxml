@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">摄像头地址</view>
+    <view wx:if="{{hasVideo && videoUrl}}" class="url-text">{{videoUrl}}</view>
+    <view wx:else class="empty-text">暂无视频地址</view>
+    <view class="url-hint text-secondary">
+      异常报警后可在此查看儿童活动区域画面，确认儿童状态。
+    </view>
+    <view class="url-tip text-secondary">
+      提示：小程序 web-view 无法直接打开局域网 IP。若 live 页空白，请复制地址到浏览器查看（需与摄像头在同一局域网）。
+    </view>
+  </view>
+
+  <view class="btn-group">
+    <button
+      class="btn btn-primary btn-block"
+      bindtap="onOpenLive"
+      disabled="{{!hasVideo || !videoUrl}}"
+    >
+      查看实时画面
+    </button>
+    <button
+      class="btn btn-outline btn-block"
+      bindtap="onCopyUrl"
+      disabled="{{!hasVideo || !videoUrl}}"
+    >
+      复制视频地址
+    </button>
+  </view>
+</view>
+
+<alert-modal
+  id="alertModal"
+  bind:dismiss="onAlertDismiss"
+  bind:viewvideo="onAlertViewVideo"
+/>

@@ -1,0 +1,80 @@
+<view class="page">
+  <!-- 使用场景 -->
+  <view class="card">
+    <view class="card-title">使用场景</view>
+    <view class="setting-desc scene-desc">
+      适用于家长短时无法完全盯紧儿童的小范围场景：居家办公、隔房间活动、午睡看护等。装置检测晃动、温湿度与声音异常，现场蜂鸣器提醒；小程序同步弹窗，便于家长及时发现并查看儿童状态。
+    </view>
+  </view>
+
+  <!-- 设备信息 -->
+  <view class="card">
+    <view class="card-title">设备信息</view>
+    <view class="setting-row">
+      <view class="setting-label">
+        <view class="setting-icon">📟</view>
+        <text>设备编号</text>
+      </view>
+      <text class="setting-value">{{deviceId}}</text>
+    </view>
+    <view class="setting-row">
+      <view class="setting-label">
+        <view class="setting-icon">📡</view>
+        <text>MQTT 连接</text>
+      </view>
+      <view class="tag {{mqttTagClass}}">{{mqttStatusLabel}}</view>
+    </view>
+  </view>
+
+  <!-- 摄像头配置 -->
+  <view class="card">
+    <view class="card-title">摄像头地址</view>
+    <view class="camera-input-wrap">
+      <input
+        class="camera-input"
+        value="{{cameraUrl}}"
+        placeholder="http://摄像头IP/view"
+        bindinput="onCameraUrlInput"
+      />
+    </view>
+    <view class="setting-desc text-secondary">MQTT 未上报 video_url 时使用此地址；实时画面通过 web-view 打开（如 /view）</view>
+    <button class="btn btn-primary btn-block" style="margin-top: 24rpx;" bindtap="onSaveCameraUrl">保存摄像头地址</button>
+  </view>
+
+  <!-- 功能设置 -->
+  <view class="card">
+    <view class="card-title">功能设置</view>
+    <view class="setting-row">
+      <view class="setting-label">
+        <view class="setting-icon">🔒</view>
+        <view>
+          <text>隐私模式</text>
+          <view class="setting-desc text-secondary">开启后停止视频采集</view>
+        </view>
+      </view>
+      <switch checked="{{privacyMode}}" color="#3A8DFF" bindchange="onPrivacyChange" />
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="card">
+    <view class="card-title">设备操作</view>
+    <view class="btn-group">
+      <button class="btn btn-primary btn-block" bindtap="onManualScan" loading="{{scanning}}" disabled="{{scanning}}">
+        手动扫描摄像头
+      </button>
+      <button class="btn btn-warning btn-block" bindtap="onClearAlerts">消除报警</button>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info text-secondary text-center">
+    小童卫士 v1.0.0 · 小范围便携监护
+  </view>
+
+  <alert-modal
+    id="alertModal"
+    bind:dismiss="onAlertDismiss"
+    bind:viewvideo="onAlertViewVideo"
+  />
+</view>

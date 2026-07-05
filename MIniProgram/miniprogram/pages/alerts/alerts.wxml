@@ -1,0 +1,68 @@
+<view class="page">
+  <!-- 统计卡片 -->
+  <view class="stats-card card">
+    <view class="stats-item">
+      <view class="stats-value">{{totalCount}}</view>
+      <view class="stats-label">全部报警</view>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <view class="stats-value stats-warning">{{pendingCount}}</view>
+      <view class="stats-label">待处理</view>
+    </view>
+  </view>
+
+  <!-- 报警列表 -->
+  <block wx:if="{{alerts.length > 0}}">
+    <view
+      class="list-item alert-item"
+      wx:for="{{alerts}}"
+      wx:key="id"
+      bindtap="onAlertTap"
+      data-id="{{item.id}}"
+      style="border-left: 8rpx solid {{item.riskLevel === 'emergency' ? '#FF4D4F' : item.riskLevel === 'warning' ? '#FA8C16' : item.riskLevel === 'follow' ? '#3A8DFF' : '#36CFC9'}}"
+    >
+      <view class="list-item-header">
+        <text class="list-item-title">{{item.typeLabel}}</text>
+        <view class="tag {{item.riskTagClass}}">{{item.riskLabel}}</view>
+      </view>
+      <view class="list-item-meta">{{item.time}}</view>
+      <view class="alert-row-body">
+        <view class="alert-row-main">
+          <view class="list-item-message">{{item.message}}</view>
+          <view class="list-item-footer">
+            <text class="text-secondary">评分 {{item.riskScore}} · 置信度 {{item.confidence}}%</text>
+            <view class="list-item-footer-right">
+              <view class="tag {{item.handleTagClass}}">{{item.handleLabel}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="alert-thumb-wrap">
+          <image
+            wx:if="{{item.hasSnapshot}}"
+            class="alert-thumb"
+            src="{{item.snapshot_path}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="alert-thumb alert-thumb--empty">暂无截图</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state card">
+    <view class="empty-icon">✅</view>
+    <view class="empty-text">暂无报警记录 · 装置正常监测中</view>
+  </view>
+
+  <view wx:if="{{alerts.length > 0}}" class="clear-bar">
+    <button class="btn btn-ghost btn-block" bindtap="onClearAllAlerts">清空报警记录</button>
+  </view>
+
+  <alert-modal
+    id="alertModal"
+    bind:dismiss="onAlertDismiss"
+    bind:viewvideo="onAlertViewVideo"
+  />
+</view>

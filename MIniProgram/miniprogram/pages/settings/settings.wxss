@@ -1,0 +1,59 @@
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #E8EEF4;
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 28rpx;
+  color: #1F3A5F;
+}
+
+.setting-icon {
+  font-size: 40rpx;
+}
+
+.setting-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #3A8DFF;
+}
+
+.setting-desc {
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+.scene-desc {
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: #5A7184;
+  margin-top: 0;
+}
+
+.version-info {
+  margin-top: 32rpx;
+  padding-bottom: 32rpx;
+}
+
+.camera-input-wrap {
+  margin-top: 8rpx;
+  background: #F6F9FC;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.camera-input {
+  width: 100%;
+  font-size: 26rpx;
+  color: #1F3A5F;
+}

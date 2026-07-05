@@ -1,0 +1,35 @@
+.url-text {
+  font-size: 28rpx;
+  color: #1F3A5F;
+  word-break: break-all;
+  line-height: 1.6;
+  padding: 20rpx 24rpx;
+  background: #F6F9FC;
+  border-radius: 16rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #8FA3B8;
+  padding: 20rpx 0 8rpx;
+}
+
+.url-hint {
+  font-size: 24rpx;
+  line-height: 1.6;
+  margin-top: 16rpx;
+}
+
+.url-tip {
+  font-size: 24rpx;
+  line-height: 1.6;
+  margin-top: 12rpx;
+  color: #FA8C16;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}

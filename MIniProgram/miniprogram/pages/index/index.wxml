@@ -1,0 +1,138 @@
+<view class="home-page">
+  <!-- 顶部：品牌 + 在线状态 -->
+  <view class="top-bar">
+    <view class="top-brand">
+      <view class="logo-badge">
+        <text class="logo-icon">🛡️</text>
+      </view>
+      <view class="top-titles">
+        <text class="top-name">小童卫士</text>
+        <text class="top-slogan">小范围便携监护 · 补全看护空档</text>
+      </view>
+    </view>
+    <view class="online-pill {{deviceState.deviceStatus === 'online' ? 'online-pill--on' : 'online-pill--off'}}">
+      <view class="online-dot {{deviceState.deviceStatus === 'online' ? 'online-dot--pulse' : ''}}"></view>
+      <text>{{deviceStatusLabel}}</text>
+    </view>
+  </view>
+  <view class="sync-line">
+    <text class="sync-icon">⟳</text>
+    <text>最近同步 {{deviceState.lastUpdateTime}}</text>
+  </view>
+
+  <!-- 核心状态卡片（按评分等级变色，紧急仅突出本卡） -->
+  <view class="hero-card {{heroCardClass}}">
+    <view class="hero-deco hero-deco--left"></view>
+    <view class="hero-deco hero-deco--right"></view>
+
+    <view class="hero-status-bar">
+      <view class="hero-shield hero-shield--{{riskTagClass}}">
+        <text>{{shieldEmoji}}</text>
+      </view>
+      <view class="hero-status-text">
+        <text class="hero-status-title hero-status-title--{{riskTagClass}}">{{guardianStatus}}</text>
+        <text class="hero-status-sub">{{guardianSub}}</text>
+      </view>
+      <view class="hero-risk-tag tag {{riskTagClass}}">{{riskLevelLabel}}</view>
+    </view>
+
+    <view class="hero-body">
+      <!-- 风险评分环 -->
+      <view class="score-block">
+        <view class="score-ring-wrap">
+          <view class="score-ring" style="{{scoreRingStyle}}">
+            <view class="score-ring-hole">
+              <text class="score-num" style="color: {{scoreColor}}">{{riskScore}}</text>
+              <text class="score-label">风险评分</text>
+            </view>
+          </view>
+        </view>
+        <text class="score-hint">≤30 正常 · ≤60 关注 · ≤80 警告 · >80 紧急</text>
+      </view>
+
+      <!-- 儿童状态 -->
+      <view class="child-block">
+        <view class="child-avatar-ring">
+          <text class="child-emoji">{{childEmoji}}</text>
+        </view>
+        <text class="child-caption">儿童状态</text>
+        <text class="child-name">{{childStatusLabel}}</text>
+      </view>
+    </view>
+
+    <view class="hero-footer">
+      <view class="hero-footer-item">
+        <text class="footer-label">隐私模式</text>
+        <text class="footer-value {{privacyOn ? 'footer-value--on' : ''}}">{{privacyOn ? '已开启' : '已关闭'}}</text>
+      </view>
+      <view class="hero-footer-divider"></view>
+      <view class="hero-footer-item">
+        <text class="footer-label">设备编号</text>
+        <text class="footer-value">{{deviceState.deviceId}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 环境三卡 -->
+  <view class="env-section">
+    <view class="section-head">
+      <text class="section-title">环境监测</text>
+      <text class="section-badge">实时</text>
+    </view>
+    <view class="env-row">
+      <view class="env-card">
+        <view class="env-icon env-icon--temp">🌡️</view>
+        <text class="env-value">{{deviceState.temperature}}°</text>
+        <text class="env-unit">温度</text>
+      </view>
+      <view class="env-card">
+        <view class="env-icon env-icon--humid">💧</view>
+        <text class="env-value">{{deviceState.humidity}}%</text>
+        <text class="env-unit">湿度</text>
+      </view>
+      <view class="env-card env-card--comfort env-card--{{comfortLevel}}">
+        <view class="env-icon env-icon--comfort">{{comfortIcon}}</view>
+        <text class="env-value env-value--sm">{{comfortLabel}}</text>
+        <text class="env-unit">舒适度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作四宫格 -->
+  <view class="action-section">
+    <view class="section-head">
+      <text class="section-title">快捷操作</text>
+    </view>
+    <view class="action-grid">
+      <view class="action-item" bindtap="onViewVideo" hover-class="action-item--hover">
+        <view class="action-icon action-icon--video">📹</view>
+        <text class="action-text">实时画面</text>
+      </view>
+      <view class="action-item" bindtap="onManualScan" hover-class="action-item--hover">
+        <view class="action-icon action-icon--scan">🔍</view>
+        <text class="action-text">{{scanning ? '扫描中' : '手动扫描'}}</text>
+      </view>
+      <view class="action-item" bindtap="onTogglePrivacy" hover-class="action-item--hover">
+        <view class="action-icon action-icon--privacy">🔒</view>
+        <text class="action-text">{{privacyOn ? '关闭隐私' : '隐私模式'}}</text>
+      </view>
+      <view
+        class="action-item action-item--alert {{isEmergency ? 'action-item--emergency' : isWarning ? 'action-item--warn' : ''}}"
+        bindtap="onGoAlerts"
+        hover-class="action-item--hover"
+      >
+        <view class="action-icon action-icon--alert {{isEmergency ? 'action-icon--emergency' : ''}}">🔔</view>
+        <text class="action-text {{isEmergency ? 'action-text--emergency' : ''}}">报警记录</text>
+        <view wx:if="{{pendingAlertCount > 0}}" class="action-badge">{{pendingAlertCount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-footer">小童卫士 · 小范围儿童监护 · 检测异常 · 及时提醒家长查看</view>
+
+  <alert-modal
+    id="alertModal"
+    bind:dismiss="onAlertDismiss"
+    bind:viewvideo="onAlertViewVideo"
+  />
+</view>

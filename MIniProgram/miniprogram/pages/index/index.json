@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "alert-modal": "/components/alert-modal/alert-modal"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#F6F9FC",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true
+}

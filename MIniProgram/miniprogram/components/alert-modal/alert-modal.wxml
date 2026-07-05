@@ -1,0 +1,45 @@
+<view wx:if="{{visible}}" class="alert-mask" catchtouchmove="preventMove">
+  <view class="alert-modal {{modalClass}}">
+    <view class="alert-header">
+      <view class="alert-icon-wrap">
+        <text class="alert-icon">{{modalClass === 'alert-modal--level-3' ? '🚨' : '⚠️'}}</text>
+      </view>
+      <text class="alert-title">{{titleText}}</text>
+    </view>
+
+    <view class="alert-type-row">
+      <text class="alert-type-label">异常类型</text>
+      <text class="alert-type-value">{{typeLabel}}</text>
+    </view>
+
+    <view class="alert-metrics">
+      <view class="alert-metric">
+        <text class="metric-value">{{riskScore}}</text>
+        <text class="metric-label">风险评分</text>
+      </view>
+      <view class="alert-metric-divider"></view>
+      <view class="alert-metric">
+        <text class="metric-value">{{confidenceText}}</text>
+        <text class="metric-label">置信度</text>
+      </view>
+    </view>
+
+    <view class="alert-info-block">
+      <view class="alert-info-row">
+        <text class="info-label">报警时间</text>
+        <text class="info-value">{{timeText}}</text>
+      </view>
+      <view class="alert-message">{{messageText}}</view>
+    </view>
+
+    <view class="alert-scan-tip">
+      <text class="scan-tip-icon">🔔</text>
+      <text>现场蜂鸣器已提醒 · 小程序同步推送报警</text>
+    </view>
+
+    <view class="alert-actions">
+      <button class="alert-btn alert-btn--primary" bindtap="onViewVideo">查看实时画面</button>
+      <button class="alert-btn alert-btn--ghost" bindtap="onDismiss">我知道了</button>
+    </view>
+  </view>
+</view>
